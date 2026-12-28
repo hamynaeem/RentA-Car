@@ -1,11 +1,14 @@
 import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { ToastContainerComponent } from './shared/components/toast-container.component';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  standalone: true,
+  imports: [RouterOutlet, ToastContainerComponent],
+  template: `
+    <router-outlet></router-outlet>
+    <app-toast-container></app-toast-container>
+  `,
 })
-export class AppComponent {
-  title = 'RentACar-FrontEnd';
-  
-}
+export class AppComponent {}

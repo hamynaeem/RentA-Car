@@ -1,72 +1,55 @@
+# Apex Rent a Car — Management System
 
-[![Linkedin Badge](https://img.shields.io/badge/Sametkaya-follow%20on%20linkedin-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/samet-kaya-736604170/)
-![Instagram Badge](https://img.shields.io/badge/kaya67380@gmail.com-follow%20on%20Gmail-blue?style=for-the-badge&logo=gmail)
+Full-stack **Rent a Car Management System** built with **Angular 21** (standalone components + Signals), **Bootstrap 5**, **Chart.js**, **Node.js / Express**, and **SQLite** (`better-sqlite3`).
 
+## Project Structure
 
-![HomePage](https://github.com/Samettkaya/RentA-Car-FrontEnd-Angular/blob/master/Readme-Images/HomePage.PNG)
-<br> 
+- `src/app/` — Angular 21 frontend (`core/`, `shared/`, `layout/`, `features/`)
+- `backend/` — Node.js + Express REST API, SQLite migrations, seed script, uploads, backups
+- `netlify.toml` — Netlify production build configuration for the Angular frontend
 
+## Installation
 
-![HomePage](https://github.com/Samettkaya/RentA-Car-FrontEnd-Angular/blob/master/Readme-Images/HomePage2.PNG)
-<br> 
+1. **Install frontend dependencies:**
+   ```bash
+   npm install
+   ```
+2. **Install backend dependencies:**
+   ```bash
+   cd backend
+   npm install
+   ```
+   > On npm 12+, if `better-sqlite3` install scripts are blocked: `npm install-scripts approve better-sqlite3 && npm rebuild better-sqlite3`.
 
-![HomePage](https://github.com/Samettkaya/RentA-Car-FrontEnd-Angular/blob/master/Readme-Images/HomePage3.PNG)
-<br> 
+3. **Environment configuration:**
+   Copy `backend/.env.example` to `backend/.env` and update `JWT_SECRET` for production.
 
-![HomePage](https://github.com/Samettkaya/RentA-Car-FrontEnd-Angular/blob/master/Readme-Images/HomePage4.PNG)
-<br> 
+## Default Admin Account
 
-![HomePage](https://github.com/Samettkaya/RentA-Car-FrontEnd-Angular/blob/master/Readme-Images/HomePage5.PNG)
-<br> 
+Created automatically on first backend startup:
+- **Email:** `admin@rentacar.pk`
+- **Password:** `Admin@123`
 
-![HomePage](https://github.com/Samettkaya/RentA-Car-FrontEnd-Angular/blob/master/Readme-Images/HomePage6.PNG)
-<br> 
+## Development Commands
 
-![LoginPage](https://github.com/Samettkaya/RentA-Car-FrontEnd-Angular/blob/master/Readme-Images/LoginPage.PNG)
-<br> 
+Run the backend and frontend in separate terminals:
 
-![Register Page](https://github.com/Samettkaya/RentA-Car-FrontEnd-Angular/blob/master/Readme-Images/RegisterPage.PNG)
-<br> 
+```bash
+# Terminal 1 — Backend API (http://localhost:3000)
+npm run backend:dev
 
-![UserProfile](https://github.com/Samettkaya/RentA-Car-FrontEnd-Angular/blob/master/Readme-Images/UserProfile.PNG)
-<br> 
+# Terminal 2 — Angular Frontend (http://localhost:4200, proxied to :3000)
+npm start
+```
 
-![AdminPage](https://github.com/Samettkaya/RentA-Car-FrontEnd-Angular/blob/master/Readme-Images/AdminPage.PNG)
-<br> 
+## Production Build
 
-![CarsPage](https://github.com/Samettkaya/RentA-Car-FrontEnd-Angular/blob/master/Readme-Images/CarsPage.PNG)
-<br> 
+```bash
+npm run build:prod
+```
+Output is written to `dist/rentacar-ms/browser/`.
 
-![CarUpdate](https://github.com/Samettkaya/RentA-Car-FrontEnd-Angular/blob/master/Readme-Images/CarUpdate.PNG)
-<br> 
+## Database Backup & Restore
 
-![ColorPage](https://github.com/Samettkaya/RentA-Car-FrontEnd-Angular/blob/master/Readme-Images/ColorPage.PNG)
-<br> 
-
-# RentACarFrontEnd
-
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 11.2.4.
-
-## Development server
-
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
-
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+- **CLI backup:** `cd backend && npm run backup`
+- **In-app:** Go to **Settings → Backup & Restore** (Admin only) to download a live `.db` snapshot or restore from a `.db` file.
